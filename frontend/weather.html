@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Intelligence - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="bg-green-600 text-white p-4">
+        <div class="flex items-center justify-between">
+            <button onclick="goBack()" class="text-white hover:text-gray-200">
+                ← Back
+            </button>
+            <h1 class="text-xl font-bold">Weather Intelligence</h1>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-4xl mx-auto">
+            <!-- Search Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Search Location</h2>
+                <div class="flex space-x-3">
+                    <input 
+                        type="text" 
+                        id="locationInput" 
+                        placeholder="Enter city name (e.g., Delhi, Mumbai, Bangalore)" 
+                        class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                    <button 
+                        onclick="searchWeather()" 
+                        id="searchBtn"
+                        class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                        Search
+                    </button>
+                </div>
+                <div id="searchMessage" class="mt-3 hidden"></div>
+            </div>
+
+            <!-- Current Weather -->
+            <div id="currentWeather" class="bg-white rounded-lg shadow-md p-6 mb-6 hidden">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Current Weather</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div id="temperature" class="text-2xl font-bold text-gray-800">--°C</div>
+                        <div class="text-sm text-gray-600">Temperature</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <div id="humidity" class="text-2xl font-bold text-gray-800">--%</div>
+                        <div class="text-sm text-gray-600">Humidity</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                            </svg>
+                        </div>
+                        <div id="windSpeed" class="text-2xl font-bold text-gray-800">-- km/h</div>
+                        <div class="text-sm text-gray-600">Wind Speed</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="w-12 h-12 bg-purple-400 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                        </div>
+                        <div id="rainChance" class="text-2xl font-bold text-gray-800">--%</div>
+                        <div class="text-sm text-gray-600">Rain Chance</div>
+                    </div>
+                </div>
+                
+                <!-- Weather Description -->
+                <div class="mt-6 text-center">
+                    <div id="weatherDescription" class="text-xl font-semibold text-gray-800 mb-2">--</div>
+                    <div id="locationName" class="text-lg text-gray-600">--</div>
+                </div>
+            </div>
+
+            <!-- Alerts and Recommendations -->
+            <div id="alertsSection" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Heavy Rain Alert -->
+                <div id="rainAlert" class="bg-red-100 border border-red-400 rounded-lg p-4 hidden">
+                    <div class="flex items-center mb-3">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-red-800">Heavy Rain Alert</h3>
+                    </div>
+                    <p class="text-red-700 mb-2">Heavy rainfall expected in next 48 hours. Protect crops from waterlogging.</p>
+                    <p class="text-red-700 font-medium">Recommendation: Install drainage systems and cover sensitive crops.</p>
+                </div>
+
+                <!-- Optimal Planting Weather -->
+                <div id="plantingAlert" class="bg-green-100 border border-green-400 rounded-lg p-4 hidden">
+                    <div class="flex items-center mb-3">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-green-800">Optimal Planting Weather</h3>
+                    </div>
+                    <p class="text-green-700 mb-2">Ideal conditions for planting wheat crops this week.</p>
+                    <p class="text-green-700 font-medium">Recommendation: Start wheat plantation activities.</p>
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast -->
+            <div id="forecastSection" class="bg-white rounded-lg shadow-md p-6 hidden">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">7-Day Forecast</h2>
+                <div id="forecastGrid" class="grid grid-cols-7 gap-2">
+                    <!-- Forecast days will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            return token;
+        }
+
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+
+        // Search weather for location
+        async function searchWeather() {
+            const locationInput = document.getElementById('locationInput');
+            const location = locationInput.value.trim();
+            
+            if (!location) {
+                showMessage('Please enter a location', 'error');
+                return;
+            }
+
+            try {
+                setLoadingState(true);
+                
+                // For demo purposes, we'll use mock data
+                // In production, you would integrate with a real weather API like OpenWeatherMap
+                const mockWeatherData = generateMockWeatherData(location);
+                displayWeatherData(mockWeatherData);
+                
+                showMessage('Weather data loaded successfully!', 'success');
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                showMessage('Failed to fetch weather data. Please try again.', 'error');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        // Generate mock weather data (replace with real API call)
+        function generateMockWeatherData(location) {
+            const baseTemp = Math.floor(Math.random() * 20) + 15; // 15-35°C
+            const humidity = Math.floor(Math.random() * 40) + 40; // 40-80%
+            const windSpeed = Math.floor(Math.random() * 20) + 5; // 5-25 km/h
+            const rainChance = Math.floor(Math.random() * 60) + 10; // 10-70%
+            
+            const weatherConditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Heavy Rain'];
+            const condition = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
+            
+            // Generate 7-day forecast
+            const forecast = [];
+            for (let i = 0; i < 7; i++) {
+                const dayTemp = baseTemp + Math.floor(Math.random() * 10) - 5;
+                forecast.push({
+                    day: i === 0 ? 'Today' : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i - 1],
+                    temperature: dayTemp,
+                    condition: weatherConditions[Math.floor(Math.random() * weatherConditions.length)]
+                });
+            }
+
+            return {
+                location: location,
+                temperature: baseTemp,
+                humidity: humidity,
+                windSpeed: windSpeed,
+                rainChance: rainChance,
+                condition: condition,
+                forecast: forecast
+            };
+        }
+
+        // Display weather data
+        function displayWeatherData(data) {
+            // Show current weather section
+            document.getElementById('currentWeather').classList.remove('hidden');
+            
+            // Update current weather
+            document.getElementById('temperature').textContent = `${data.temperature}°C`;
+            document.getElementById('humidity').textContent = `${data.humidity}%`;
+            document.getElementById('windSpeed').textContent = `${data.windSpeed} km/h`;
+            document.getElementById('rainChance').textContent = `${data.rainChance}%`;
+            document.getElementById('weatherDescription').textContent = data.condition;
+            document.getElementById('locationName').textContent = data.location;
+            
+            // Show/hide alerts based on conditions
+            if (data.rainChance > 50) {
+                document.getElementById('rainAlert').classList.remove('hidden');
+            } else {
+                document.getElementById('rainAlert').classList.add('hidden');
+            }
+            
+            if (data.temperature >= 20 && data.temperature <= 30 && data.rainChance < 30) {
+                document.getElementById('plantingAlert').classList.remove('hidden');
+            } else {
+                document.getElementById('plantingAlert').classList.add('hidden');
+            }
+            
+            // Display forecast
+            displayForecast(data.forecast);
+        }
+
+        // Display 7-day forecast
+        function displayForecast(forecast) {
+            const forecastGrid = document.getElementById('forecastGrid');
+            forecastGrid.innerHTML = '';
+            
+            forecast.forEach(day => {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'text-center p-3 bg-gray-50 rounded-lg';
+                dayDiv.innerHTML = `
+                    <div class="font-medium text-gray-800">${day.day}</div>
+                    <div class="text-lg font-bold text-gray-900">${day.temperature}°C</div>
+                    <div class="text-xs text-gray-600">${day.condition}</div>
+                `;
+                forecastGrid.appendChild(dayDiv);
+            });
+            
+            document.getElementById('forecastSection').classList.remove('hidden');
+        }
+
+        // Set loading state
+        function setLoadingState(loading) {
+            const searchBtn = document.getElementById('searchBtn');
+            if (loading) {
+                searchBtn.disabled = true;
+                searchBtn.textContent = 'Searching...';
+            } else {
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'Search';
+            }
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('searchMessage');
+            messageDiv.classList.remove('hidden');
+            
+            if (type === 'error') {
+                messageDiv.className = 'mt-3 p-3 bg-red-100 border border-red-400 text-red-700 rounded';
+            } else {
+                messageDiv.className = 'mt-3 p-3 bg-green-100 border border-green-400 text-green-700 rounded';
+            }
+            
+            messageDiv.textContent = message;
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Handle Enter key in search input
+        document.getElementById('locationInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchWeather();
+            }
+        });
+
+        // Check auth on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

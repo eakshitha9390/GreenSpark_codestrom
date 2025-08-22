@@ -1,0 +1,25 @@
+{
+  "name": "greenspark-frontend",
+  "version": "1.0.0",
+  "description": "GreenSpark Agricultural Platform Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000",
+    "dev": "npx http-server . -p 3000 --cors",
+    "build": "echo 'Frontend is ready for deployment'",
+    "deploy": "echo 'Deploy to your preferred hosting service'"
+  },
+  "keywords": [
+    "agriculture",
+    "farming",
+    "AI",
+    "weather",
+    "crops",
+    "frontend"
+  ],
+  "author": "GreenSpark Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

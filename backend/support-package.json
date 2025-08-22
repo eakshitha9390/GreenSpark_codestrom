@@ -1,0 +1,25 @@
+{
+  "name": "greenspark-support",
+  "version": "1.0.0",
+  "description": "GreenSpark Help & Support Backend System",
+  "main": "support-server.js",
+  "scripts": {
+    "start": "node support-server.js",
+    "dev": "nodemon support-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "support",
+    "help",
+    "tickets",
+    "knowledge-base",
+    "error-reporting"
+  ],
+  "author": "GreenSpark Team",
+  "license": "MIT"
+}

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        .profile-section {
+            transition: all 0.3s ease;
+        }
+        .profile-section:hover {
+            transform: translateY(-2px);
+        }
+        .edit-mode input {
+            background-color: #f9fafb;
+            border: 2px solid #10b981;
+        }
+        .view-mode input {
+            background-color: #f3f4f6;
+            border: 2px solid #e5e7eb;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-green-600 text-white p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">GreenSpark</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="home.html" class="hover:text-green-200 transition-colors">Home</a>
+                <a href="dashboard.html" class="hover:text-green-200 transition-colors">Dashboard</a>
+                <button onclick="auth.logout()" class="bg-green-700 hover:bg-green-800 px-3 py-1 rounded text-sm transition-colors">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-4xl mx-auto">
+            <!-- Back Button -->
+            <div class="mb-6">
+                <a href="dashboard.html" class="inline-flex items-center space-x-2 text-green-600 hover:text-green-700 font-medium transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+
+            <!-- Profile Header -->
+            <div class="bg-white rounded-lg shadow-md p-8 mb-6 text-center">
+                <div class="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2" id="profileName">Loading...</h1>
+                <p class="text-lg text-gray-600 mb-4" id="profileRole">Loading...</p>
+                <p class="text-gray-500" id="profileEmail">Loading...</p>
+            </div>
+
+            <!-- Profile Information -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Personal Information -->
+                <div class="profile-section bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Personal Information</h2>
+                        <button onclick="toggleEditMode('personal')" id="editPersonalBtn" class="text-green-600 hover:text-green-700 font-medium">
+                            Edit
+                        </button>
+                    </div>
+                    
+                    <form id="personalForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                            <input type="text" id="firstName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                            <input type="text" id="lastName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div class="hidden" id="personalActions">
+                            <div class="flex space-x-3">
+                                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                    Save Changes
+                                </button>
+                                <button type="button" onclick="cancelEdit('personal')" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Account Information -->
+                <div class="profile-section bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Account Information</h2>
+                        <button onclick="toggleEditMode('account')" id="editAccountBtn" class="text-green-600 hover:text-green-700 font-medium">
+                            Edit
+                        </button>
+                    </div>
+                    
+                    <form id="accountForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="username" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                            <input type="text" id="role" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Member Since</label>
+                            <input type="text" id="memberSince" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Login</label>
+                            <input type="text" id="lastLogin" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 view-mode" value="Loading...">
+                        </div>
+                        
+                        <div class="hidden" id="accountActions">
+                            <div class="flex space-x-3">
+                                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                    Save Changes
+                                </button>
+                                <button type="button" onclick="cancelEdit('account')" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                <!-- Preferences -->
+                <div class="profile-section bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Preferences</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Theme</span>
+                            <span class="text-green-600 font-medium" id="userTheme">Light Mode</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Language</span>
+                            <span class="text-green-600 font-medium" id="userLanguage">English</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Notifications</span>
+                            <span class="text-green-600 font-medium" id="userNotifications">Enabled</span>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a href="settings.html" class="text-green-600 hover:text-green-700 font-medium">
+                            Manage Preferences →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="profile-section bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Activity Statistics</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Days Active</span>
+                            <span class="text-green-600 font-medium" id="daysActive">15</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">AI Queries</span>
+                            <span class="text-green-600 font-medium" id="aiQueries">47</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Weather Checks</span>
+                            <span class="text-green-600 font-medium" id="weatherChecks">23</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Crop Searches</span>
+                            <span class="text-green-600 font-medium" id="cropSearches">12</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="window.location.href='settings.html'" class="bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        ⚙️ Settings
+                    </button>
+                    <button onclick="window.location.href='help-simple.html'" class="bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                        ❓ Help & Support
+                    </button>
+                    <button onclick="exportProfile()" class="bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        📥 Export Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <script>
+        let currentUser = null;
+        let isEditMode = {
+            personal: false,
+            account: false
+        };
+
+        // Check authentication and load profile on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is authenticated
+            if (!auth.isAuthenticated()) {
+                // Instead of redirecting, show demo mode
+                showDemoMode();
+            } else {
+                loadUserProfile();
+            }
+        });
+
+        // Show demo mode when not authenticated
+        function showDemoMode() {
+            currentUser = {
+                firstName: "Demo",
+                lastName: "User",
+                email: "demo@greenspark.com",
+                role: "Farmer",
+                username: "demo_farmer",
+                memberSince: "December 2024",
+                lastLogin: "Just now",
+                phone: "+1 (555) 123-4567",
+                theme: "Light Mode",
+                language: "English",
+                notifications: "Enabled",
+                daysActive: 15,
+                aiQueries: 47,
+                weatherChecks: 23,
+                cropSearches: 12
+            };
+            
+            displayProfile(currentUser);
+            showMessage("Demo mode active - showing sample profile data", "info");
+        }
+
+        // Load user profile from authentication system
+        async function loadUserProfile() {
+            try {
+                const user = auth.getCurrentUser();
+                if (user) {
+                    currentUser = {
+                        firstName: user.firstName || "User",
+                        lastName: user.lastName || "Name",
+                        email: user.email || "user@example.com",
+                        role: user.role || "Farmer",
+                        username: user.username || user.email?.split('@')[0] || "user",
+                        memberSince: user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : "December 2024",
+                        lastLogin: user.lastLogin ? new Date(user.lastLogin).toLocaleString() : "Just now",
+                        phone: user.phone || "+1 (555) 123-4567",
+                        theme: user.preferences?.theme || "Light Mode",
+                        language: user.preferences?.language || "English",
+                        notifications: user.preferences?.notifications ? "Enabled" : "Disabled",
+                        daysActive: user.stats?.daysActive || 15,
+                        aiQueries: user.stats?.aiQueries || 47,
+                        weatherChecks: user.stats?.weatherChecks || 23,
+                        cropSearches: user.stats?.cropSearches || 12
+                    };
+                    
+                    displayProfile(currentUser);
+                } else {
+                    showDemoMode();
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showDemoMode();
+            }
+        }
+
+        // Display profile information
+        function displayProfile(user) {
+            // Update profile header
+            document.getElementById('profileName').textContent = `${user.firstName} ${user.lastName}`;
+            document.getElementById('profileRole').textContent = user.role;
+            document.getElementById('profileEmail').textContent = user.email;
+            
+            // Update personal information
+            document.getElementById('firstName').value = user.firstName;
+            document.getElementById('lastName').value = user.lastName;
+            document.getElementById('email').value = user.email;
+            document.getElementById('phone').value = user.phone;
+            
+            // Update account information
+            document.getElementById('username').value = user.username;
+            document.getElementById('role').value = user.role;
+            document.getElementById('memberSince').value = user.memberSince;
+            document.getElementById('lastLogin').value = user.lastLogin;
+            
+            // Update preferences
+            document.getElementById('userTheme').textContent = user.theme;
+            document.getElementById('userLanguage').textContent = user.language;
+            document.getElementById('userNotifications').textContent = user.notifications;
+            
+            // Update statistics
+            document.getElementById('daysActive').textContent = user.daysActive;
+            document.getElementById('aiQueries').textContent = user.aiQueries;
+            document.getElementById('weatherChecks').textContent = user.weatherChecks;
+            document.getElementById('cropSearches').textContent = user.cropSearches;
+        }
+
+        // Toggle edit mode for different sections
+        function toggleEditMode(section) {
+            isEditMode[section] = !isEditMode[section];
+            
+            if (section === 'personal') {
+                const form = document.getElementById('personalForm');
+                const actions = document.getElementById('personalActions');
+                const editBtn = document.getElementById('editPersonalBtn');
+                
+                if (isEditMode[section]) {
+                    form.classList.remove('view-mode');
+                    form.classList.add('edit-mode');
+                    actions.classList.remove('hidden');
+                    editBtn.textContent = 'Cancel';
+                    editBtn.classList.remove('text-green-600', 'hover:text-green-700');
+                    editBtn.classList.add('text-red-600', 'hover:text-red-700');
+                } else {
+                    form.classList.remove('edit-mode');
+                    form.classList.add('view-mode');
+                    actions.classList.add('hidden');
+                    editBtn.textContent = 'Edit';
+                    editBtn.classList.remove('text-red-600', 'hover:text-red-700');
+                    editBtn.classList.add('text-green-600', 'hover:text-green-700');
+                }
+            } else if (section === 'account') {
+                const form = document.getElementById('accountForm');
+                const actions = document.getElementById('accountActions');
+                const editBtn = document.getElementById('editAccountBtn');
+                
+                if (isEditMode[section]) {
+                    form.classList.remove('view-mode');
+                    form.classList.add('edit-mode');
+                    actions.classList.remove('hidden');
+                    editBtn.textContent = 'Cancel';
+                    editBtn.classList.remove('text-green-600', 'hover:text-green-700');
+                    editBtn.classList.add('text-red-600', 'hover:text-red-700');
+                } else {
+                    form.classList.remove('edit-mode');
+                    form.classList.add('view-mode');
+                    actions.classList.add('hidden');
+                    editBtn.textContent = 'Edit';
+                    editBtn.classList.remove('text-red-600', 'hover:text-red-700');
+                    editBtn.classList.add('text-green-600', 'hover:text-green-700');
+                }
+            }
+        }
+
+        // Cancel edit mode
+        function cancelEdit(section) {
+            isEditMode[section] = false;
+            toggleEditMode(section);
+            
+            // Reset form values to original
+            if (currentUser) {
+                if (section === 'personal') {
+                    document.getElementById('firstName').value = currentUser.firstName;
+                    document.getElementById('lastName').value = currentUser.lastName;
+                    document.getElementById('email').value = currentUser.email;
+                    document.getElementById('phone').value = currentUser.phone;
+                } else if (section === 'account') {
+                    document.getElementById('username').value = currentUser.username;
+                    document.getElementById('role').value = currentUser.role;
+                    document.getElementById('memberSince').value = currentUser.memberSince;
+                    document.getElementById('lastLogin').value = currentUser.lastLogin;
+                }
+            }
+        }
+
+        // Handle form submissions
+        document.getElementById('personalForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Update current user data
+            currentUser.firstName = document.getElementById('firstName').value;
+            currentUser.lastName = document.getElementById('lastName').value;
+            currentUser.email = document.getElementById('email').value;
+            currentUser.phone = document.getElementById('phone').value;
+            
+            // Update profile display
+            document.getElementById('profileName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            
+            // Exit edit mode
+            toggleEditMode('personal');
+            
+            showMessage('Personal information updated successfully!', 'success');
+        });
+
+        document.getElementById('accountForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Update current user data
+            currentUser.username = document.getElementById('username').value;
+            currentUser.role = document.getElementById('role').value;
+            
+            // Exit edit mode
+            toggleEditMode('account');
+            
+            showMessage('Account information updated successfully!', 'success');
+        });
+
+        // Export profile data
+        function exportProfile() {
+            if (!currentUser) return;
+            
+            const profileData = {
+                ...currentUser,
+                exportDate: new Date().toISOString(),
+                platform: 'GreenSpark Agricultural Platform'
+            };
+            
+            const dataStr = JSON.stringify(profileData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `greenspark-profile-${currentUser.username}.json`;
+            link.click();
+            
+            showMessage('Profile exported successfully!', 'success');
+        }
+
+        // Show message utility
+        function showMessage(message, type) {
+            const container = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            
+            messageDiv.className = `p-4 rounded-lg shadow-lg mb-4 ${
+                type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' :
+                type === 'error' ? 'bg-red-100 border border-red-400 text-red-700' :
+                type === 'info' ? 'bg-blue-100 border border-blue-400 text-blue-700' :
+                'bg-gray-100 border border-gray-400 text-gray-700'
+            }`;
+            
+            messageDiv.textContent = message;
+            container.appendChild(messageDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.parentNode.removeChild(messageDiv);
+                }
+            }, 5000);
+        }
+
+        // Initialize profile display
+        if (currentUser) {
+            displayProfile(currentUser);
+        }
+    </script>
+</body>
+</html>

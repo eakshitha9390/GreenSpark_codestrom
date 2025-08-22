@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Details & Management - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="bg-green-600 text-white p-4">
+        <div class="flex items-center justify-between">
+            <button onclick="goBack()" class="text-white hover:text-gray-200">
+                ← Back
+            </button>
+            <h1 class="text-xl font-bold">Crop Details & Management</h1>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Description -->
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Crop Details & Management</h2>
+                <p class="text-gray-600">Get detailed information about water requirements, soil quality, fertilizer recommendations, and optimal growing conditions for your crops.</p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <div class="flex space-x-3">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search crops (e.g., wheat, rice, tomato, corn)..." 
+                        class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                    <button 
+                        onclick="searchCrops()" 
+                        id="searchBtn"
+                        class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                        Search
+                    </button>
+                </div>
+                
+                <!-- Filter Options -->
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <select id="categoryFilter" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="">All Categories</option>
+                        <option value="grains">Grains</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="pulses">Pulses</option>
+                        <option value="oilseeds">Oilseeds</option>
+                        <option value="cash_crops">Cash Crops</option>
+                    </select>
+                    
+                    <select id="seasonFilter" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="">All Seasons</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                        <option value="all_year">All Year</option>
+                    </select>
+                </div>
+                
+                <div id="searchMessage" class="mt-3 hidden"></div>
+            </div>
+
+            <!-- Search Results -->
+            <div id="searchResults" class="hidden">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Search Results</h3>
+                <div id="cropsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Crop cards will be populated here -->
+                </div>
+            </div>
+
+            <!-- Default Crops Display -->
+            <div id="defaultCrops">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Popular Crops</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rice -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Rice</h4>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Grains</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Water Requirements</div>
+                                    <div class="text-sm text-gray-600">High (1500-2000L/Kg)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Soil Quality</div>
+                                    <div class="text-sm text-gray-600">Clay or silty clay</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Fertilizer</div>
+                                    <div class="text-sm text-gray-600">NPK 20:10:10</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Pesticide</div>
+                                    <div class="text-sm text-gray-600">Carbendazim, Thiamethoxam</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="viewCropDetails('rice')" class="w-full mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            View Details
+                        </button>
+                    </div>
+
+                    <!-- Wheat -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Wheat</h4>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Grains</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Water Requirements</div>
+                                    <div class="text-sm text-gray-600">Medium (900-1200L/Kg)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Soil Quality</div>
+                                    <div class="text-sm text-gray-600">Well drained loam</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Fertilizer</div>
+                                    <div class="text-sm text-gray-600">NPK 12:32:16</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Pesticide</div>
+                                    <div class="text-sm text-gray-600">2,4 D, Mancozeb</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="viewCropDetails('wheat')" class="w-full mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            View Details
+                        </button>
+                    </div>
+
+                    <!-- Tomato -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Tomato</h4>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Vegetables</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Water Requirements</div>
+                                    <div class="text-sm text-gray-600">High (3000-4000L/Kg)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Soil Quality</div>
+                                    <div class="text-sm text-gray-600">Sandy loam, pH 6.0-6.8</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Fertilizer</div>
+                                    <div class="text-sm text-gray-600">NPK 19:19:19</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Pesticide</div>
+                                    <div class="text-sm text-gray-600">Imidacloprid, Copper oxychloride</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="viewCropDetails('tomato')" class="w-full mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            return token;
+        }
+
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+
+        // Search crops
+        async function searchCrops() {
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const seasonFilter = document.getElementById('seasonFilter');
+            
+            const searchTerm = searchInput.value.trim();
+            const category = categoryFilter.value;
+            const season = seasonFilter.value;
+            
+            if (!searchTerm && !category && !season) {
+                showMessage('Please enter a search term or select a filter', 'error');
+                return;
+            }
+
+            try {
+                setLoadingState(true);
+                
+                // Build query parameters
+                const params = new URLSearchParams();
+                if (searchTerm) params.append('search', searchTerm);
+                if (category) params.append('category', category);
+                if (season) params.append('growingSeason', season);
+                
+                const token = checkAuth();
+                if (!token) return;
+                
+                const response = await fetch(`/api/crops?${params.toString()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySearchResults(data.crops);
+                    showMessage(`Found ${data.crops.length} crops`, 'success');
+                } else {
+                    const error = await response.json();
+                    showMessage(error.message || 'Failed to search crops', 'error');
+                }
+            } catch (error) {
+                console.error('Error searching crops:', error);
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        // Display search results
+        function displaySearchResults(crops) {
+            const searchResults = document.getElementById('searchResults');
+            const defaultCrops = document.getElementById('defaultCrops');
+            const cropsGrid = document.getElementById('cropsGrid');
+            
+            if (crops.length === 0) {
+                searchResults.classList.remove('hidden');
+                defaultCrops.classList.add('hidden');
+                cropsGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-8">No crops found matching your search criteria.</div>';
+                return;
+            }
+            
+            // Show search results, hide default crops
+            searchResults.classList.remove('hidden');
+            defaultCrops.classList.add('hidden');
+            
+            // Clear previous results
+            cropsGrid.innerHTML = '';
+            
+            // Display each crop
+            crops.forEach(crop => {
+                const cropCard = createCropCard(crop);
+                cropsGrid.appendChild(cropCard);
+            });
+        }
+
+        // Create crop card
+        function createCropCard(crop) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-md p-6';
+            
+            const categoryColors = {
+                'grains': 'bg-blue-100 text-blue-800',
+                'vegetables': 'bg-green-100 text-green-800',
+                'fruits': 'bg-orange-100 text-orange-800',
+                'pulses': 'bg-purple-100 text-purple-800',
+                'oilseeds': 'bg-yellow-100 text-yellow-800',
+                'cash_crops': 'bg-red-100 text-red-800'
+            };
+            
+            const categoryColor = categoryColors[crop.category] || 'bg-gray-100 text-gray-800';
+            
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xl font-semibold text-gray-800">${crop.name}</h4>
+                    <span class="${categoryColor} text-xs px-2 py-1 rounded-full">${crop.category.replace('_', ' ').charAt(0).toUpperCase() + crop.category.replace('_', ' ').slice(1)}</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800">Water Requirements</div>
+                            <div class="text-sm text-gray-600">${crop.waterRequirement.charAt(0).toUpperCase() + crop.waterRequirement.slice(1)}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800">Growing Season</div>
+                            <div class="text-sm text-gray-600">${crop.growingSeason.charAt(0).toUpperCase() + crop.growingSeason.slice(1)}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800">Growth Duration</div>
+                            <div class="text-sm text-gray-600">${crop.growthDuration} days</div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="viewCropDetails('${crop._id}')" class="w-full mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    View Details
+                </button>
+            `;
+            
+            return card;
+        }
+
+        // View crop details (placeholder function)
+        function viewCropDetails(cropId) {
+            // This would typically navigate to a detailed crop page
+            alert(`Viewing details for crop: ${cropId}`);
+        }
+
+        // Set loading state
+        function setLoadingState(loading) {
+            const searchBtn = document.getElementById('searchBtn');
+            if (loading) {
+                searchBtn.disabled = true;
+                searchBtn.textContent = 'Searching...';
+            } else {
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'Search';
+            }
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('searchMessage');
+            messageDiv.classList.remove('hidden');
+            
+            if (type === 'error') {
+                messageDiv.className = 'mt-3 p-3 bg-red-100 border border-red-400 text-red-700 rounded';
+            } else {
+                messageDiv.className = 'mt-3 p-3 bg-green-100 border border-green-400 text-green-700 rounded';
+            }
+            
+            messageDiv.textContent = message;
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Handle Enter key in search input
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchCrops();
+            }
+        });
+
+        // Check auth on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

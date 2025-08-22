@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pest & Disease Management - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>032302121210...
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="bg-green-600 text-white p-4">
+        <div class="flex items-center justify-between">
+            <button onclick="goBack()" class="text-white hover:text-gray-200">
+                ← Back
+            </button>
+            <h1 class="text-xl font-bold">Pest & Disease Management</h1>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Description -->
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Pest & Disease Management</h2>
+                <p class="text-gray-600">Information about pesticides, insecticides, and organic solutions tailored for crops.</p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Search for Crop-Specific Solutions</h3>
+                <div class="flex space-x-3">
+                    <input 
+                        type="text" 
+                        id="cropSearchInput" 
+                        placeholder="Enter crop name (e.g., wheat, rice, tomato)..." 
+                        class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                    <button 
+                        onclick="searchCropPests()" 
+                        id="searchBtn"
+                        class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                        Search
+                    </button>
+                </div>
+                <div id="searchMessage" class="mt-3 hidden"></div>
+            </div>
+
+            <!-- Search Results -->
+            <div id="searchResults" class="hidden mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Pest & Disease Solutions for <span id="searchedCrop" class="text-green-600"></span></h3>
+                <div id="pestSolutionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Pest solutions will be populated here -->
+                </div>
+            </div>
+
+            <!-- Default Pest Management Solutions -->
+            <div id="defaultPests">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Common Pest Management Solutions</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Carbendazim -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Carbendazim</h4>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Fungicide</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Target</div>
+                                    <div class="text-sm text-gray-600">Root rot, blast</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Application</div>
+                                    <div class="text-sm text-gray-600">Soil drench</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <p class="text-sm text-yellow-800">
+                                <strong>Note:</strong> Effective against fungal diseases in rice and wheat crops.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Neem Oil -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Neem Oil</h4>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Organic Insecticide</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Target</div>
+                                    <div class="text-sm text-gray-600">Aphids, whitefly</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Application</div>
+                                    <div class="text-sm text-gray-600">Foliar spray</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+                            <p class="text-sm text-green-800">
+                                <strong>Note:</strong> Safe for organic farming, effective against multiple insect pests.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Imidacloprid -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Imidacloprid</h4>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Insecticide</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Target</div>
+                                    <div class="text-sm text-gray-600">Leaf miners</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Application</div>
+                                    <div class="text-sm text-gray-600">Soil drench</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <p class="text-sm text-blue-800">
+                                <strong>Note:</strong> Systemic insecticide, effective against sucking insects.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bacillus Thuringiensis -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xl font-semibold text-gray-800">Bacillus Thuringiensis</h4>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Organic Bio-agent</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Target</div>
+                                    <div class="text-sm text-gray-600">Caterpillars</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800">Application</div>
+                                    <div class="text-sm text-gray-600">Spray</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+                            <p class="text-sm text-green-800">
+                                <strong>Note:</strong> Natural bacteria-based pesticide, safe for beneficial insects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            return token;
+        }
+
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+
+        // Search for crop-specific pest solutions
+        async function searchCropPests() {
+            const cropSearchInput = document.getElementById('cropSearchInput');
+            const cropName = cropSearchInput.value.trim();
+            
+            if (!cropName) {
+                showMessage('Please enter a crop name', 'error');
+                return;
+            }
+
+            try {
+                setLoadingState(true);
+                
+                const token = checkAuth();
+                if (!token) return;
+                
+                // Search for the crop first
+                const response = await fetch(`/api/crops?search=${encodeURIComponent(cropName)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.crops.length > 0) {
+                        const crop = data.crops[0]; // Get the first matching crop
+                        displayCropPestSolutions(crop);
+                        showMessage(`Found pest solutions for ${crop.name}`, 'success');
+                    } else {
+                        showMessage(`No crops found matching "${cropName}"`, 'error');
+                    }
+                } else {
+                    const error = await response.json();
+                    showMessage(error.message || 'Failed to search crops', 'error');
+                }
+            } catch (error) {
+                console.error('Error searching crop pests:', error);
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        // Display crop-specific pest solutions
+        function displayCropPestSolutions(crop) {
+            const searchResults = document.getElementById('searchResults');
+            const defaultPests = document.getElementById('defaultPests');
+            const searchedCrop = document.getElementById('searchedCrop');
+            const pestSolutionsGrid = document.getElementById('pestSolutionsGrid');
+            
+            // Update crop name
+            searchedCrop.textContent = crop.name;
+            
+            // Show search results, hide default pests
+            searchResults.classList.remove('hidden');
+            defaultPests.classList.add('hidden');
+            
+            // Clear previous results
+            pestSolutionsGrid.innerHTML = '';
+            
+            // Generate pest solutions based on crop data
+            const pestSolutions = generatePestSolutions(crop);
+            
+            // Display each solution
+            pestSolutions.forEach(solution => {
+                const solutionCard = createPestSolutionCard(solution);
+                pestSolutionsGrid.appendChild(solutionCard);
+            });
+        }
+
+        // Generate pest solutions based on crop data
+        function generatePestSolutions(crop) {
+            const solutions = [];
+            
+            // Add solutions based on crop pests
+            if (crop.pests && crop.pests.length > 0) {
+                crop.pests.forEach(pest => {
+                    solutions.push({
+                        name: pest.name,
+                        type: 'Pest Control',
+                        target: pest.description || pest.name,
+                        application: pest.controlMethods ? pest.controlMethods.join(', ') : 'As directed',
+                        note: `Effective against ${pest.name} in ${crop.name}`,
+                        color: 'bg-red-100 text-red-800'
+                    });
+                });
+            }
+            
+            // Add solutions based on crop diseases
+            if (crop.diseases && crop.diseases.length > 0) {
+                crop.diseases.forEach(disease => {
+                    solutions.push({
+                        name: disease.name,
+                        type: 'Disease Control',
+                        target: disease.description || disease.name,
+                        application: disease.treatment ? disease.treatment.join(', ') : 'As directed',
+                        note: `Treatment for ${disease.name} in ${crop.name}`,
+                        color: 'bg-blue-100 text-blue-800'
+                    });
+                });
+            }
+            
+            // Add general recommendations if no specific pests/diseases
+            if (solutions.length === 0) {
+                solutions.push({
+                    name: 'General Protection',
+                    type: 'Preventive',
+                    target: 'Common pests and diseases',
+                    application: 'Regular monitoring and preventive spraying',
+                    note: `General pest management recommendations for ${crop.name}`,
+                    color: 'bg-green-100 text-green-800'
+                });
+            }
+            
+            return solutions;
+        }
+
+        // Create pest solution card
+        function createPestSolutionCard(solution) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-md p-6';
+            
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xl font-semibold text-gray-800">${solution.name}</h4>
+                    <span class="${solution.color} text-xs px-2 py-1 rounded-full">${solution.type}</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800">Target</div>
+                            <div class="text-sm text-gray-600">${solution.target}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800">Application</div>
+                            <div class="text-sm text-gray-600">${solution.application}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <p class="text-sm text-yellow-800">
+                        <strong>Note:</strong> ${solution.note}
+                    </p>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Set loading state
+        function setLoadingState(loading) {
+            const searchBtn = document.getElementById('searchBtn');
+            if (loading) {
+                searchBtn.disabled = true;
+                searchBtn.textContent = 'Searching...';
+            } else {
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'Search';
+            }
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('searchMessage');
+            messageDiv.classList.remove('hidden');
+            
+            if (type === 'error') {
+                messageDiv.className = 'mt-3 p-3 bg-red-100 border border-red-400 text-red-700 rounded';
+            } else {
+                messageDiv.className = 'mt-3 p-3 bg-green-100 border border-green-400 text-green-700 rounded';
+            }
+            
+            messageDiv.textContent = message;
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Handle Enter key in search input
+        document.getElementById('cropSearchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchCropPests();
+            }
+        });
+
+        // Check auth on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

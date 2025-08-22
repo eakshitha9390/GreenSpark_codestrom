@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active { 
+            background-color: #059669; 
+            color: white; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-green-600 text-white p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">GreenSpark</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="home.html" class="hover:text-green-200 transition-colors">Home</a>
+                <a href="dashboard.html" class="hover:text-green-200 transition-colors">Dashboard</a>
+                <button onclick="auth.logout()" class="bg-green-700 hover:bg-green-800 px-3 py-1 rounded text-sm transition-colors">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Back Button -->
+            <div class="mb-6">
+                <a href="dashboard.html" class="inline-flex items-center space-x-2 text-green-600 hover:text-green-700 font-medium transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+
+            <h1 class="text-4xl font-bold text-gray-800 mb-8">Help & Support Center</h1>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Knowledge Base</h3>
+                    <p class="text-gray-600 mb-4">Find answers to common questions</p>
+                    <button onclick="showTab('knowledge')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Browse Articles
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Support Tickets</h3>
+                    <p class="text-gray-600 mb-4">Create and track support requests</p>
+                    <button onclick="showTab('tickets')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        Get Help
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Report Issues</h3>
+                    <p class="text-gray-600 mb-4">Report bugs and technical problems</p>
+                    <button onclick="showTab('report')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                        Report Bug
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="bg-white rounded-lg shadow-md mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button onclick="showTab('knowledge')" class="tab-button py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 active">
+                            📚 Knowledge Base
+                        </button>
+                        <button onclick="showTab('tickets')" class="tab-button py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                            🎫 Support Tickets
+                        </button>
+                        <button onclick="showTab('report')" class="tab-button py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                            ⚠️ Report Issues
+                        </button>
+                        <button onclick="showTab('status')" class="tab-button py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                            📊 System Status
+                        </button>
+                        <button onclick="showTab('contact')" class="tab-button py-4 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                            📧 Contact Us
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-6">
+                    <!-- Knowledge Base Tab -->
+                    <div id="knowledge" class="tab-content active">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Knowledge Base</h2>
+                            <div class="flex space-x-4 mb-6">
+                                <input type="text" id="searchArticles" placeholder="Search articles..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <select id="categoryFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    <option value="">All Categories</option>
+                                    <option value="AI Features">AI Features</option>
+                                    <option value="Troubleshooting">Troubleshooting</option>
+                                    <option value="Account">Account</option>
+                                    <option value="Weather">Weather</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="articlesList" class="space-y-4">
+                            <!-- Articles will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Support Tickets Tab -->
+                    <div id="tickets" class="tab-content">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Support Tickets</h2>
+                            <button onclick="showNewTicketForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Create New Ticket
+                            </button>
+                        </div>
+                        
+                        <!-- New Ticket Form -->
+                        <div id="newTicketForm" class="hidden bg-gray-50 rounded-lg p-6 mb-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Create Support Ticket</h3>
+                            <form id="ticketForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                    <input type="text" id="ticketSubject" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                                    <select id="ticketCategory" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                        <option value="">Select Category</option>
+                                        <option value="Technical">Technical Issue</option>
+                                        <option value="Account">Account Problem</option>
+                                        <option value="Feature">Feature Request</option>
+                                        <option value="Bug">Bug Report</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                                    <textarea id="ticketDescription" rows="4" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Please describe your issue in detail..."></textarea>
+                                </div>
+                                <div class="flex space-x-4">
+                                    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                        Submit Ticket
+                                    </button>
+                                    <button type="button" onclick="hideNewTicketForm()" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="ticketsList" class="space-y-4">
+                            <!-- Tickets will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Report Issues Tab -->
+                    <div id="report" class="tab-content">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Report Issues</h2>
+                            <p class="text-gray-600 mb-4">Help us improve by reporting bugs and technical issues you encounter.</p>
+                        </div>
+                        
+                        <form id="errorReportForm" class="space-y-4 max-w-2xl">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Error Type</label>
+                                <select id="errorType" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    <option value="">Select Error Type</option>
+                                    <option value="API Error">API Error</option>
+                                    <option value="UI Bug">UI Bug</option>
+                                    <option value="Performance Issue">Performance Issue</option>
+                                    <option value="Authentication Error">Authentication Error</option>
+                                    <option value="Data Loading Error">Data Loading Error</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Error Description</label>
+                                <textarea id="errorMessage" rows="4" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Describe what happened and what you were trying to do..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Page/Feature</label>
+                                <input type="text" id="pageUrl" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="e.g., Weather page, AI Assistant, etc.">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Steps to Reproduce</label>
+                                <textarea id="errorSteps" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="1. Go to... 2. Click on... 3. Error occurs..."></textarea>
+                            </div>
+                            <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Submit Error Report
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- System Status Tab -->
+                    <div id="status" class="tab-content">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">System Status</h2>
+                            <p class="text-gray-600 mb-4">Current status of all GreenSpark services.</p>
+                        </div>
+                        
+                        <div id="systemStatus" class="space-y-4">
+                            <!-- System status will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Contact Us Tab -->
+                    <div id="contact" class="tab-content">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Contact Support Team</h2>
+                            <p class="text-gray-600 mb-4">Can't find what you're looking for? Send us a message and we'll get back to you within 24 hours.</p>
+                        </div>
+                        
+                        <form id="contactForm" class="space-y-4 max-w-2xl">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                    <input type="text" id="contactFirstName" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                    <input type="text" id="contactLastName" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="contactEmail" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="contactSubject" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="contactMessage" rows="5" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <script>
+        // Global variables
+        let currentTab = 'knowledge';
+        const SUPPORT_API_BASE = 'http://localhost:3001/api/support';
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!auth.requireAuth()) {
+                return;
+            }
+            
+            loadKnowledgeBase();
+            loadUserTickets();
+            loadSystemStatus();
+            setupEventListeners();
+        });
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            currentTab = tabName;
+        }
+
+        // Knowledge Base Functions
+        async function loadKnowledgeBase() {
+            try {
+                const response = await fetch(`${SUPPORT_API_BASE}/knowledge-base`);
+                const data = await response.json();
+                displayArticles(data.articles);
+            } catch (error) {
+                console.error('Error loading knowledge base:', error);
+                showMessage('Failed to load knowledge base', 'error');
+            }
+        }
+
+        function displayArticles(articles) {
+            const container = document.getElementById('articlesList');
+            if (articles.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No articles found.</p>';
+                return;
+            }
+
+            container.innerHTML = articles.map(article => `
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-semibold text-gray-800">${article.title}</h3>
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            ${article.category}
+                        </span>
+                    </div>
+                    <p class="text-gray-600 mb-4">${article.content}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-2">
+                            ${article.tags.map(tag => `
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <button onclick="markArticleHelpful(${article.id})" class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            👍 Helpful (${article.helpful})
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function markArticleHelpful(articleId) {
+            try {
+                const response = await fetch(`${SUPPORT_API_BASE}/knowledge-base/${articleId}/helpful`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showMessage('Article marked as helpful!', 'success');
+                    loadKnowledgeBase(); // Refresh to show updated count
+                }
+            } catch (error) {
+                console.error('Error marking article helpful:', error);
+                showMessage('Failed to mark article as helpful', 'error');
+            }
+        }
+
+        // Support Tickets Functions
+        function showNewTicketForm() {
+            document.getElementById('newTicketForm').classList.remove('hidden');
+        }
+
+        function hideNewTicketForm() {
+            document.getElementById('newTicketForm').classList.add('hidden');
+            document.getElementById('ticketForm').reset();
+        }
+
+        async function loadUserTickets() {
+            try {
+                const token = auth.getAuthToken();
+                const response = await fetch(`${SUPPORT_API_BASE}/tickets`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                displayTickets(data.tickets);
+            } catch (error) {
+                console.error('Error loading tickets:', error);
+                showMessage('Failed to load support tickets', 'error');
+            }
+        }
+
+        function displayTickets(tickets) {
+            const container = document.getElementById('ticketsList');
+            if (tickets.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No support tickets found.</p>';
+                return;
+            }
+
+            container.innerHTML = tickets.map(ticket => `
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-semibold text-gray-800">${ticket.subject}</h3>
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                            ticket.status === 'Open' ? 'bg-yellow-100 text-yellow-800' :
+                            ticket.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                            'bg-green-100 text-green-800'
+                        }">
+                            ${ticket.status}
+                        </span>
+                    </div>
+                    <p class="text-gray-600 mb-3">${ticket.description}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500">
+                        <span>Category: ${ticket.category}</span>
+                        <span>Created: ${new Date(ticket.createdAt).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // System Status Functions
+        async function loadSystemStatus() {
+            try {
+                const response = await fetch(`${SUPPORT_API_BASE}/system-status`);
+                const status = await response.json();
+                displaySystemStatus(status);
+            } catch (error) {
+                console.error('Error loading system status:', error);
+                showMessage('Failed to load system status', 'error');
+            }
+        }
+
+        function displaySystemStatus(status) {
+            const container = document.getElementById('systemStatus');
+            container.innerHTML = `
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Overall Status</h3>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                            status.overall === 'Operational' ? 'bg-green-100 text-green-800' :
+                            status.overall === 'Degraded Performance' ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                        }">
+                            ${status.overall}
+                        </span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${Object.entries(status.services).map(([service, serviceStatus]) => `
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="font-medium text-gray-700">${service.charAt(0).toUpperCase() + service.slice(1)}</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                                    serviceStatus === 'Operational' ? 'bg-green-100 text-green-800' :
+                                    serviceStatus === 'Degraded Performance' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-red-100 text-red-800'
+                                }">
+                                    ${serviceStatus}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="mt-4 text-sm text-gray-500 text-center">
+                        Last updated: ${new Date(status.lastUpdated).toLocaleString()}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Search and filter for knowledge base
+            document.getElementById('searchArticles').addEventListener('input', filterArticles);
+            document.getElementById('categoryFilter').addEventListener('change', filterArticles);
+            
+            // Form submissions
+            document.getElementById('ticketForm').addEventListener('submit', handleTicketSubmit);
+            document.getElementById('errorReportForm').addEventListener('submit', handleErrorReportSubmit);
+            document.getElementById('contactForm').addEventListener('submit', handleContactSubmit);
+        }
+
+        async function filterArticles() {
+            const searchTerm = document.getElementById('searchArticles').value;
+            const category = document.getElementById('categoryFilter').value;
+            
+            try {
+                let url = `${SUPPORT_API_BASE}/knowledge-base?`;
+                if (searchTerm) url += `search=${encodeURIComponent(searchTerm)}&`;
+                if (category) url += `category=${encodeURIComponent(category)}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                displayArticles(data.articles);
+            } catch (error) {
+                console.error('Error filtering articles:', error);
+            }
+        }
+
+        async function handleTicketSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                subject: document.getElementById('ticketSubject').value,
+                description: document.getElementById('ticketDescription').value,
+                category: document.getElementById('ticketCategory').value
+            };
+
+            try {
+                const token = auth.getAuthToken();
+                const response = await fetch(`${SUPPORT_API_BASE}/tickets`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showMessage('Support ticket created successfully!', 'success');
+                    hideNewTicketForm();
+                    loadUserTickets();
+                } else {
+                    showMessage(data.error || 'Failed to create ticket', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating ticket:', error);
+                showMessage('Failed to create support ticket', 'error');
+            }
+        }
+
+        async function handleErrorReportSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                errorType: document.getElementById('errorType').value,
+                errorMessage: document.getElementById('errorMessage').value,
+                pageUrl: document.getElementById('pageUrl').value || window.location.pathname
+            };
+
+            try {
+                const response = await fetch(`${SUPPORT_API_BASE}/error-report`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showMessage('Error report submitted successfully!', 'success');
+                    event.target.reset();
+                } else {
+                    showMessage(data.error || 'Failed to submit error report', 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting error report:', error);
+                showMessage('Failed to submit error report', 'error');
+            }
+        }
+
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: `${document.getElementById('contactFirstName').value} ${document.getElementById('contactLastName').value}`,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value
+            };
+
+            try {
+                const response = await fetch(`${SUPPORT_API_BASE}/contact`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showMessage('Message sent successfully! We will respond within 24 hours.', 'success');
+                    event.target.reset();
+                } else {
+                    showMessage(data.error || 'Failed to send message', 'error');
+                }
+            } catch (error) {
+                console.error('Error sending contact message:', error);
+                showMessage('Failed to send message', 'error');
+            }
+        }
+
+        // Utility Functions
+        function showMessage(message, type) {
+            const container = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            
+            messageDiv.className = `p-4 rounded-lg shadow-lg mb-4 ${
+                type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' :
+                type === 'error' ? 'bg-red-100 border border-red-400 text-red-700' :
+                'bg-blue-100 border border-blue-400 text-blue-700'
+            }`;
+            
+            messageDiv.textContent = message;
+            container.appendChild(messageDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.parentNode.removeChild(messageDiv);
+                }
+            }, 5000);
+        }
+
+        // Auto-report errors
+        window.addEventListener('error', function(event) {
+            const errorData = {
+                errorType: 'JavaScript Error',
+                errorMessage: event.message,
+                pageUrl: window.location.pathname
+            };
+            
+            // Send error report in background
+            fetch(`${SUPPORT_API_BASE}/error-report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(errorData)
+            }).catch(console.error);
+        });
+
+        // Report unhandled promise rejections
+        window.addEventListener('unhandledrejection', function(event) {
+            const errorData = {
+                errorType: 'Promise Rejection',
+                errorMessage: event.reason?.message || 'Unhandled Promise Rejection',
+                pageUrl: window.location.pathname
+            };
+            
+            fetch(`${SUPPORT_API_BASE}/error-report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(errorData)
+            }).catch(console.error);
+        });
+    </script>
+</body>
+</html>

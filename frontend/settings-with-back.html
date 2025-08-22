@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - GreenSpark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        /* Dark mode styles */
+        .dark {
+            background-color: #1f2937 !important;
+            color: #f9fafb !important;
+        }
+        
+        .dark .bg-white {
+            background-color: #374151 !important;
+        }
+        
+        .dark .text-gray-800 {
+            color: #f9fafb !important;
+        }
+        
+        .dark .text-gray-600 {
+            color: #d1d5db !important;
+        }
+        
+        .dark .border-gray-300 {
+            border-color: #4b5563 !important;
+        }
+        
+        .dark .bg-gray-50 {
+            background-color: #111827 !important;
+        }
+        
+        .dark .bg-gray-100 {
+            background-color: #1f2937 !important;
+        }
+        
+        .dark .bg-green-50 {
+            background-color: #064e3b !important;
+        }
+        
+        .dark .bg-blue-50 {
+            background-color: #1e3a8a !important;
+        }
+        
+        .dark .bg-red-50 {
+            background-color: #7f1d1d !important;
+        }
+        
+        .dark .text-green-700 {
+            color: #6ee7b7 !important;
+        }
+        
+        .dark .text-blue-700 {
+            color: #93c5fd !important;
+        }
+        
+        .dark .text-red-700 {
+            color: #fca5a5 !important;
+        }
+        
+        .dark .border-green-200 {
+            border-color: #065f46 !important;
+        }
+        
+        .dark .border-blue-200 {
+            border-color: #1e40af !important;
+        }
+        
+        .dark .border-red-200 {
+            border-color: #991b1b !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 transition-colors duration-200">
+    <!-- Header -->
+    <nav class="bg-green-600 text-white p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">GreenSpark</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="hover:text-green-200 transition-colors">Dashboard</a>
+                <a href="profile.html" class="hover:text-green-200 transition-colors">Profile</a>
+                <button onclick="auth.logout()" class="bg-green-700 hover:bg-green-800 px-3 py-1 rounded text-sm transition-colors">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <div class="max-w-4xl mx-auto">
+            <!-- Back Button -->
+            <div class="mb-6">
+                <a href="dashboard.html" class="inline-flex items-center space-x-2 text-green-600 hover:text-green-700 font-medium transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">Settings</h1>
+
+            <!-- Password Change Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Change Password</h2>
+                <form id="passwordForm" class="space-y-4">
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                        <input 
+                            type="password" 
+                            id="currentPassword" 
+                            required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                    </div>
+                    
+                    <div>
+                        <label for="newPassword" class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                        <input 
+                            type="password" 
+                            id="newPassword" 
+                            required
+                            minlength="6"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Must be at least 6 characters</p>
+                    </div>
+
+                    <div>
+                        <label for="confirmNewPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmNewPassword" 
+                            required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        id="passwordBtn"
+                        class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors"
+                    >
+                        Change Password
+                    </button>
+                </form>
+
+                <!-- Password Messages -->
+                <div id="passwordSuccess" class="hidden mt-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded-lg"></div>
+                <div id="passwordError" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg"></div>
+            </div>
+
+            <!-- Theme Settings Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Theme Settings</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Choose Theme</label>
+                        <div class="flex space-x-4">
+                            <button 
+                                onclick="setTheme('light')" 
+                                id="lightBtn"
+                                class="px-6 py-3 border-2 border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors"
+                            >
+                                ☀️ Light Mode
+                            </button>
+                            <button 
+                                onclick="setTheme('dark')" 
+                                id="darkBtn"
+                                class="px-6 py-3 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors"
+                            >
+                                🌙 Dark Mode
+                            </button>
+                            <button 
+                                onclick="setTheme('auto')" 
+                                id="autoBtn"
+                                class="px-6 py-3 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors"
+                            >
+                                🔄 Auto
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h3 class="text-sm font-medium text-blue-800 mb-2">Theme Preview</h3>
+                        <p class="text-blue-700 text-sm">The selected theme will be applied immediately and saved to your preferences.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language Settings Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Language & Region</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="languageSelect" class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                        <select 
+                            id="languageSelect" 
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                            <option value="en">English</option>
+                            <option value="es">Español (Spanish)</option>
+                            <option value="fr">Français (French)</option>
+                            <option value="de">Deutsch (German)</option>
+                            <option value="hi">हिंदी (Hindi)</option>
+                            <option value="zh">中文 (Chinese)</option>
+                            <option value="ja">日本語 (Japanese)</option>
+                            <option value="ar">العربية (Arabic)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="regionSelect" class="block text-sm font-medium text-gray-700 mb-2">Region</label>
+                        <select 
+                            id="regionSelect" 
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                            <option value="us">United States</option>
+                            <option value="in">India</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="de">Germany</option>
+                            <option value="fr">France</option>
+                            <option value="jp">Japan</option>
+                            <option value="cn">China</option>
+                            <option value="br">Brazil</option>
+                        </select>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h3 class="text-sm font-medium text-green-800 mb-2">Language Preview</h3>
+                        <p class="text-green-700 text-sm">Language changes will be applied to the interface. Some content may remain in English.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Settings Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Notification Preferences</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-800">Email Notifications</h3>
+                            <p class="text-sm text-gray-600">Receive updates about weather alerts and crop recommendations</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="emailNotifications" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-800">Push Notifications</h3>
+                            <p class="text-sm text-gray-600">Get instant alerts on your device</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="pushNotifications" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-800">Weather Alerts</h3>
+                            <p class="text-sm text-gray-600">Important weather warnings for your location</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="weatherAlerts" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Settings Button -->
+            <div class="text-center">
+                <button 
+                    onclick="saveAllSettings()" 
+                    id="saveBtn"
+                    class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors"
+                >
+                    Save All Settings
+                </button>
+            </div>
+
+            <!-- Settings Messages -->
+            <div id="settingsSuccess" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center"></div>
+            <div id="settingsError" class="hidden mt-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!auth.requireAuth()) {
+                return; // Will redirect to login
+            }
+
+            // Load user preferences
+            loadUserPreferences();
+            
+            // Apply current theme
+            applyCurrentTheme();
+        });
+
+        // Load user preferences
+        async function loadUserPreferences() {
+            try {
+                if (auth.isDemoMode()) {
+                    // Load demo preferences from localStorage
+                    const preferences = JSON.parse(localStorage.getItem('userPreferences') || '{}');
+                    applyPreferences(preferences);
+                } else {
+                    // Load from backend
+                    const response = await auth.authenticatedRequest('/api/auth/profile');
+                    if (response && response.ok) {
+                        const user = await response.json();
+                        applyPreferences(user.preferences || {});
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading preferences:', error);
+            }
+        }
+
+        // Apply preferences to UI
+        function applyPreferences(preferences) {
+            // Apply theme
+            if (preferences.theme) {
+                setTheme(preferences.theme);
+            }
+            
+            // Apply language
+            if (preferences.language) {
+                document.getElementById('languageSelect').value = preferences.language;
+            }
+            
+            // Apply region
+            if (preferences.region) {
+                document.getElementById('regionSelect').value = preferences.region;
+            }
+            
+            // Apply notification settings
+            if (preferences.notifications) {
+                if (preferences.notifications.email !== undefined) {
+                    document.getElementById('emailNotifications').checked = preferences.notifications.email;
+                }
+                if (preferences.notifications.push !== undefined) {
+                    document.getElementById('pushNotifications').checked = preferences.notifications.push;
+                }
+                if (preferences.notifications.weather !== undefined) {
+                    document.getElementById('weatherAlerts').checked = preferences.notifications.weather;
+                }
+            }
+        }
+
+        // Handle password change
+        async function changePassword(event) {
+            event.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            
+            const passwordBtn = document.getElementById('passwordBtn');
+            const successDiv = document.getElementById('passwordSuccess');
+            const errorDiv = document.getElementById('passwordError');
+
+            // Clear previous messages
+            successDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+
+            // Validate inputs
+            if (!currentPassword || !newPassword || !confirmNewPassword) {
+                showPasswordMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmNewPassword) {
+                showPasswordMessage('New passwords do not match', 'error');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showPasswordMessage('New password must be at least 6 characters', 'error');
+                return;
+            }
+
+            try {
+                // Show loading state
+                passwordBtn.disabled = true;
+                passwordBtn.textContent = 'Changing Password...';
+
+                if (auth.isDemoMode()) {
+                    // Demo mode - simulate success
+                    setTimeout(() => {
+                        showPasswordMessage('Password changed successfully!', 'success');
+                        document.getElementById('passwordForm').reset();
+                        passwordBtn.disabled = false;
+                        passwordBtn.textContent = 'Change Password';
+                    }, 1000);
+                } else {
+                    // Real backend call
+                    const response = await auth.authenticatedRequest('/api/auth/change-password', {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            currentPassword,
+                            newPassword
+                        })
+                    });
+
+                    if (response && response.ok) {
+                        showPasswordMessage('Password changed successfully!', 'success');
+                        document.getElementById('passwordForm').reset();
+                    } else {
+                        const error = await response.json();
+                        showPasswordMessage(error.message || 'Failed to change password', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Password change error:', error);
+                showPasswordMessage('An error occurred while changing password', 'error');
+            } finally {
+                // Reset button state
+                passwordBtn.disabled = false;
+                passwordBtn.textContent = 'Change Password';
+            }
+        }
+
+        // Show password message
+        function showPasswordMessage(message, type) {
+            const successDiv = document.getElementById('passwordSuccess');
+            const errorDiv = document.getElementById('passwordError');
+
+            if (type === 'success') {
+                successDiv.textContent = message;
+                successDiv.classList.remove('hidden');
+                errorDiv.classList.add('hidden');
+            } else {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+                successDiv.classList.add('hidden');
+            }
+        }
+
+        // Set theme
+        function setTheme(theme) {
+            // Remove all theme classes
+            document.body.classList.remove('dark', 'light');
+            
+            // Apply selected theme
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                updateThemeButtons('dark');
+            } else if (theme === 'light') {
+                document.body.classList.add('light');
+                updateThemeButtons('light');
+            } else if (theme === 'auto') {
+                // Auto theme based on system preference
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.body.classList.add('dark');
+                }
+                updateThemeButtons('auto');
+            }
+            
+            // Save preference
+            savePreference('theme', theme);
+        }
+
+        // Update theme button states
+        function updateThemeButtons(selectedTheme) {
+            // Reset all buttons
+            document.getElementById('lightBtn').className = 'px-6 py-3 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors';
+            document.getElementById('darkBtn').className = 'px-6 py-3 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors';
+            document.getElementById('autoBtn').className = 'px-6 py-3 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors';
+            
+            // Highlight selected button
+            if (selectedTheme === 'light') {
+                document.getElementById('lightBtn').className = 'px-6 py-3 border-2 border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors';
+            } else if (selectedTheme === 'dark') {
+                document.getElementById('darkBtn').className = 'px-6 py-3 border-2 border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors';
+            } else if (selectedTheme === 'auto') {
+                document.getElementById('autoBtn').className = 'px-6 py-3 border-2 border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors';
+            }
+        }
+
+        // Apply current theme on load
+        function applyCurrentTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+        }
+
+        // Change language
+        function changeLanguage(language) {
+            savePreference('language', language);
+            applyLanguageContent(language);
+        }
+
+        // Apply language content (placeholder for translation)
+        function applyLanguageContent(language) {
+            // This would contain actual translations
+            const translations = {
+                'en': {
+                    'title': 'Settings',
+                    'passwordSection': 'Change Password',
+                    'themeSection': 'Theme Settings',
+                    'languageSection': 'Language & Region'
+                },
+                'es': {
+                    'title': 'Configuración',
+                    'passwordSection': 'Cambiar Contraseña',
+                    'themeSection': 'Configuración del Tema',
+                    'languageSection': 'Idioma y Región'
+                },
+                'fr': {
+                    'title': 'Paramètres',
+                    'passwordSection': 'Changer le Mot de Passe',
+                    'themeSection': 'Paramètres du Thème',
+                    'languageSection': 'Langue et Région'
+                }
+                // Add more languages as needed
+            };
+            
+            if (translations[language]) {
+                // Apply translations to UI elements
+                document.title = `${translations[language].title} - GreenSpark`;
+                // Apply other translations as needed
+            }
+        }
+
+        // Save preference
+        async function savePreference(key, value) {
+            try {
+                if (auth.isDemoMode()) {
+                    // Save to localStorage for demo mode
+                    const preferences = JSON.parse(localStorage.getItem('userPreferences') || '{}');
+                    preferences[key] = value;
+                    localStorage.setItem('userPreferences', JSON.stringify(preferences));
+                } else {
+                    // Save to backend
+                    const response = await auth.authenticatedRequest('/api/auth/profile', {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            preferences: { [key]: value }
+                        })
+                    });
+                    
+                    if (!response || !response.ok) {
+                        console.error('Failed to save preference');
+                    }
+                }
+            } catch (error) {
+                console.error('Error saving preference:', error);
+            }
+        }
+
+        // Save all settings
+        async function saveAllSettings() {
+            const saveBtn = document.getElementById('saveBtn');
+            const successDiv = document.getElementById('settingsSuccess');
+            const errorDiv = document.getElementById('settingsError');
+
+            try {
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Saving...';
+
+                // Collect all settings
+                const settings = {
+                    language: document.getElementById('languageSelect').value,
+                    region: document.getElementById('regionSelect').value,
+                    notifications: {
+                        email: document.getElementById('emailNotifications').checked,
+                        push: document.getElementById('pushNotifications').checked,
+                        weather: document.getElementById('weatherAlerts').checked
+                    }
+                };
+
+                // Save each setting
+                for (const [key, value] of Object.entries(settings)) {
+                    await savePreference(key, value);
+                }
+
+                // Show success message
+                successDiv.textContent = 'All settings saved successfully!';
+                successDiv.classList.remove('hidden');
+                errorDiv.classList.add('hidden');
+
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    successDiv.classList.add('hidden');
+                }, 3000);
+
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                errorDiv.textContent = 'Failed to save some settings. Please try again.';
+                errorDiv.classList.remove('hidden');
+                successDiv.classList.add('hidden');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save All Settings';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('passwordForm').addEventListener('submit', changePassword);
+        document.getElementById('languageSelect').addEventListener('change', (e) => changeLanguage(e.target.value));
+        document.getElementById('regionSelect').addEventListener('change', (e) => savePreference('region', e.target.value));
+        
+        // Notification toggles
+        document.getElementById('emailNotifications').addEventListener('change', (e) => savePreference('notifications', { email: e.target.checked }));
+        document.getElementById('pushNotifications').addEventListener('change', (e) => savePreference('notifications', { push: e.target.checked }));
+        document.getElementById('weatherAlerts').addEventListener('change', (e) => savePreference('notifications', { weather: e.target.checked }));
+    </script>
+</body>
+</html>

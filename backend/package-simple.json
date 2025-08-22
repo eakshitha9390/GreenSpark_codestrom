@@ -1,0 +1,29 @@
+{
+  "name": "greenspark-simple",
+  "version": "1.0.0",
+  "description": "GreenSpark Agricultural Platform - Simple Demo Server",
+  "main": "simple-server.js",
+  "scripts": {
+    "start": "node simple-server.js",
+    "dev": "nodemon simple-server.js"
+  },
+  "keywords": [
+    "agriculture",
+    "farming",
+    "technology",
+    "demo",
+    "nodejs",
+    "express"
+  ],
+  "author": "GreenSpark Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
